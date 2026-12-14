@@ -1,25 +1,24 @@
 'use strict';
 const INSTA_URL='https://ig.me/m/sme_1_1';
 const items=[
- {name:'Garden Cascade Marble Fountain',group:'fountains',label:'MARBLE FOUNTAIN',image:0,description:'An impressive tiered marble water feature shown within a landscaped garden setting. An elegant focal point for an outdoor courtyard or garden.'},
- {name:'Classic Tiered Stone Fountain',group:'fountains',label:'MARBLE FOUNTAIN',image:1,description:'A traditional multi-tier marble fountain design with sculpted bowls and timeless detailing.'},
- {name:'Courtyard Marble Fountain',group:'fountains',label:'MARBLE FOUNTAIN',image:2,description:'A tall sculptural fountain with a series of carved tiers, photographed among the workshop creations.'},
- {name:'Scalloped Garden Fountain',group:'fountains',label:'MARBLE FOUNTAIN',image:3,description:'A classic white stone fountain distinguished by softly scalloped bowls and a refined silhouette.'},
- {name:'Heritage Carved Fountain',group:'fountains',label:'MARBLE FOUNTAIN',image:4,description:'A statement fountain with ornate detailing, rounded basins and traditional stone carving.'},
- {name:'Tall Three-Tier Marble Fountain',group:'fountains',label:'MARBLE FOUNTAIN',image:5,description:'A tall, white marble fountain design with layered basins, suitable as an architectural focal piece.'},
- {name:'Fluted Pedestal Marble Basin',group:'basins',label:'BASINS & PLANTERS',image:6,description:'A finely shaped white marble pedestal basin with fluted contours, photographed at the workshop.'},
- {name:'Decorative Stone Garden Planters',group:'basins',label:'BASINS & PLANTERS',image:7,description:'A collection of ornamental pedestal planters in a warm golden finish. Ask about the materials and finish options.'},
- {name:'Circular Sculptural Stone Feature',group:'architecture',label:'CARVED STONEWORK',image:8,description:'A sculptural circular garden form featuring a striking ring silhouette and contrasting dark stone details.'},
- {name:'Ornamental Carved Marble Arch',group:'architecture',label:'CARVED STONEWORK',image:9,description:'Intricate floral and ornamental marble archwork showcasing the decorative side of architectural stone carving.'},
- {name:'Decorative Marble Carving',group:'architecture',label:'CARVED STONEWORK',image:10,description:'A workshop view of shaped marble details and architectural stone components with decorative edges.'},
- {name:'Sculptural Marble Water Feature',group:'fountains',label:'MARBLE FOUNTAIN',image:11,description:'A decorative sculptural fountain form with a carved basin and detailed central stone element.'}
+ {name:'Classic Three-Tier Marble Fountain',group:'fountains',label:'MARBLE FOUNTAIN',image:0,description:'A handcrafted white marble fountain with a carved fluted stem and three scalloped tiers, finished with delicate detailing. Shown at the Makrana workshop before dispatch.'},
+ {name:'Tiered Garden Fountain with Carved Base',group:'fountains',label:'MARBLE FOUNTAIN',image:1,description:'A tall marble fountain rising from a wide carved base, photographed in the workshop yard. A graceful focal point for a garden or courtyard.'},
+ {name:'Rajnagar White Designer Fountain',group:'fountains',label:'MARBLE FOUNTAIN',image:2,description:'A Rajnagar white marble designer fountain, carved and assembled by hand. Available in custom heights and base sizes on order.'},
+ {name:'Marble Fountain with Elephant Carvings',group:'fountains',label:'MARBLE FOUNTAIN',image:3,description:'A sculptural white marble fountain featuring carved elephant figures around the base and a tall tiered water column.'},
+ {name:'Fluted Pedestal Marble Basin',group:'basins',label:'BASINS & PLANTERS',image:4,description:'A finely shaped white marble pedestal basin with fluted contours, photographed at the workshop.'},
+ {name:'Golden Sandstone Pedestal Planters',group:'basins',label:'BASINS & PLANTERS',image:5,description:'A collection of ornamental pedestal planters in a warm golden sandstone finish, standing among the workshop marble stock.'},
+ {name:'Black & White Marble Ring Sculpture',group:'architecture',label:'CARVED STONEWORK',image:6,description:'A sculptural circular stone form in contrasting black and white marble, set on a carved plinth. A bold garden or entrance feature.'},
+ {name:'Carved Marble Fountain with Figure Base',group:'fountains',label:'MARBLE FOUNTAIN',image:7,description:'A white marble tiered fountain with a carved base of animal figures, shown complete in the yard before delivery.'},
+ {name:'Workshop Craft — Shaping a Marble Basin',group:'architecture',label:'CARVED STONEWORK',image:8,description:'Inside the workshop: a marble basin being shaped and finished by hand, from rough block to smooth carved form.'},
+ {name:'Marble Carving & Finishing by Hand',group:'architecture',label:'CARVED STONEWORK',image:9,description:'A closer look at the carving and finishing work behind every piece, carried out at the SME Marble Works yard.'},
+ {name:'Tiered Fountain Ready for Dispatch',group:'fountains',label:'MARBLE FOUNTAIN',image:10,description:'A completed white marble tiered fountain checked over in the yard, ready to be packed and dispatched.'}
 ];
-const position=(n)=>({x:(n%3)*50+'%',y:(Math.floor(n/3)/3*100)+'%'});
-const setPhoto=(element,index)=>{const p=position(index);element.style.setProperty('--x',p.x);element.style.setProperty('--y',p.y)};
+const imageUrl=(n)=>'assets/piece-'+(n+1)+'.jpg';
+const setPhoto=(element,index)=>{element.style.backgroundImage="url('"+imageUrl(index)+"')"}
 const grid=document.getElementById('productGrid');
 function renderProducts(group='all'){
  const visible=items.filter(item=>group==='all'||item.group===group);
- grid.innerHTML=visible.map(p=>{const pos=position(p.image);return '<article class="product-card"><div class="product-image" data-open="'+p.image+'" tabindex="0" role="button" aria-label="View '+p.name+'" style="--x:'+pos.x+';--y:'+pos.y+'"><span class="product-badge">'+p.label+'</span><button class="view-icon" type="button" data-open="'+p.image+'" aria-label="View details for '+p.name+'">↗</button></div><div class="product-details"><div><h3>'+p.name+'</h3><p>Details & pricing on request</p></div><button class="product-enquire" type="button" data-open="'+p.image+'" aria-label="Enquire about '+p.name+'">↗</button></div></article>'}).join('');
+ grid.innerHTML=visible.map(p=>{return '<article class="product-card"><div class="product-image" data-open="'+p.image+'" tabindex="0" role="button" aria-label="View '+p.name+'" style="background-image:url(\''+imageUrl(p.image)+'\')"><span class="product-badge">'+p.label+'</span><button class="view-icon" type="button" data-open="'+p.image+'" aria-label="View details for '+p.name+'">↗</button></div><div class="product-details"><div><h3>'+p.name+'</h3><p>Details & pricing on request</p></div><button class="product-enquire" type="button" data-open="'+p.image+'" aria-label="Enquire about '+p.name+'">↗</button></div></article>'}).join('');
 }
 const filters=[...document.querySelectorAll('.filter')];
 function selectGroup(group){filters.forEach(button=>{const active=button.dataset.filter===group;button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active))});renderProducts(group)}
